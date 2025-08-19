@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Reviews</h2>
+{% if reviews %}
+    <ul class="list-group">
+        {% for review in reviews %}
+            <li class="list-group-item">
+                <strong>{{ review.user.username }}</strong> rated it <strong>{{ review.rating }}/5</strong><br>
+                <p>{{ review.comment }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No reviews yet.</p>
+{% endif %}
+{% endblock %}
